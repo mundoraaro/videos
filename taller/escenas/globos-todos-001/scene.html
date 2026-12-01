@@ -149,7 +149,7 @@ function globo(x,y,r,c,t,seed=0,k=1,a=0,estira=0){ if(k<=0) return; ctx.save(); 
 function hilo(x0,y0,x1,y1,t,seed=0,col='rgba(30,26,46,0.55)'){ ctx.strokeStyle=col; ctx.lineWidth=4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo((x0+x1)/2+Math.sin(t*3+seed)*20,(y0+y1)/2,x1,y1); ctx.stroke(); }
 function globoHilo(x,y,r,c,t,seed,hx,hy,k=1){ hilo(hx,hy,x,y+r*1.12*k,t,seed); globo(x,y,r,c,t,seed,k); }
 // cielo lleno de globos que suben (n globos, en bucle); y0..y1 = franja donde viven
-function cieloGlobos(t,n,{vel=160,r0=26,r1=48,x0=60,x1=900,y0=360,y1=1500,seed=0,k=1}={}){ const H=y1-y0+200;
+function cieloGlobos(t,n,{vel=160,r0=26,r1=48,x0=80,x1=860,y0=360,y1=1500,seed=0,k=1}={}){ const H=y1-y0+200;
   for(let i=0;i<n;i++){ const s=i+seed*100; const r=lerp(r0,r1,rand(s+1)); const x=x0+rand(s+2)*(x1-x0)+Math.sin(t*1.3+s)*16; const y=y1+100-(((rand(s+3)*H)+t*vel*(0.7+rand(s+4)*0.6))%H);
     globo(x,y,r,GCOL[s%7],t,s,k); hilo(x,y+r*1.1,x+Math.sin(t*2+s)*10,y+r*2.6,t,s,'rgba(255,255,255,0.7)'); } }
 // trocito de globo roto
@@ -216,12 +216,12 @@ const DUR=sc=>sc.end-sc.start;
 // S1 / S28 — gancho: multitud soltando globos sobre la ciudad; Raro fiestero suelta su racimo y se da cuenta
 function escenaGancho(t,sc,fin){ const lt=t-sc.start;
   cieloGlobos(t+(fin?40:0),26,{y1:1250,vel:200});
-  multitud(540,1460,1100,4,t);
-  const suelta=fin?0:easeIn(clamp((t-at(2))/0.9)); const b=fin?{sq:0,alto:0}:brinco(t,at(2)-0.25,0.5,110);
+  multitud(520,1460,840,4,t); confeti(t,-1,18);
+  const suelta=fin?0:easeIn(clamp((t-at(2))/0.9)); const b=(fin||t<at(2)-0.4)?{sq:-0.1*Math.abs(Math.sin(t*7)),alto:Math.abs(Math.sin(t*7))*34}:brinco(t,at(2)-0.25,0.5,110);
   const darse=!fin && t>=at(4);
   raro({x:420,y:1440,s:1.08,t,disfraz:conGlobos('fiesta',7,{suelta,L:380,r:52}),expr:darse?'terror':(t>=at(2)?'risa':'feliz'),brazos:darse?'cara':undefined,manos:darse?undefined:{d:[150-30*suelta,-400+Math.sin(t*5)*10]},
     piernas:darse?'quieto':'quieto',sq:b.sq+gelatina(t,at(4)),alto:b.alto,wob:wobble(t,at(4),1)});
-  for(let i=0;i<4;i++){ const x=120+i*230, tt=0.4+i*0.35; const u=fin?((lt*0.6+i*0.25)%1):clamp((lt-tt)/1.6); globo(x+Math.sin(t*2+i)*14,1300-u*900,40,GCOL[(i+3)%7],t,i+20); }
+  for(let i=0;i<4;i++){ const x=120+i*230, tt=0.4+i*0.35; const u=fin?((lt*0.6+i*0.25)%1):clamp((lt-tt)/1.6); globo(x+Math.sin(t*2+i)*14,1350-u*1050,58,GCOL[(i+3)%7],t,i+20); }
   L2('¡TODOS A SOLTAR','UN GLOBO!',1,440,t,-1);
   if(!fin){ chispas(t,at(2),560,980,1.2); lineasVelocidad(t,at(7),420,1000); estrellitas(t,at(7)+0.1,420,960); }
 }
@@ -262,7 +262,7 @@ function S7(t,sc){ lejanos(t,1200); const p=pufCambio(t,sc.start+0.03); const u=
 // S8 "Suben como 8.5 km, casi a la altura de los aviones.": regla de altura; globo sube; pasa un avión
 function S8(t,sc){ const u=easeInOut(prog(t,sc.start,at(45)-sc.start)); regla(150,1400,340,t,1); const gy=lerp(1250,540,u);
   globoHilo(330,gy,52,'#FF5FA2',t,6,330+Math.sin(t*4)*14,gy+180);
-  const ka=prog(t,at(51)-0.3,1.2); if(ka>0) avion(lerp(1300,560,ka),400,0.42,t,{rot:-0.04});
+  const ka=easeOut(prog(t,at(51)-0.3,0.6)); if(ka>0) avion(lerp(1150,560,ka),400,0.42,t,{rot:-0.04});
   raro({x:690,y:1440,s:0.9,t,disfraz:'aviador',expr:t>at(52)?'asombro':'feliz',mira:{x:330,y:gy},brazos:t>at(52)?'arriba':'cara',piernas:'quieto',sq:gelatina(t,at(52)),wob:wobble(t,at(52))});
   L('8.5 km',540,500,popIn(t,at(44)),'panel',{tam:96,t,t0:at(44)}); }
 // S9 "Allá arriba hace 40 grados bajo cero,": puf a abrigo; tiembla; termómetro baja
@@ -299,15 +299,15 @@ function S14(t,sc){ const u=easeInOut(prog(t,at(84),at(88)-at(84)+0.2)); const a
 function S15(t,sc){ lejanos(t,1260); const kg=easeOut(prog(t,at(90),0.9));
   barra(500,1330,170,30+kg*620,'#FF5FA2','GLOBO',popIn(t,at(88)-0.3)); barra(760,1330,170,30,'#8E8AA3','PLÁSTICO',popIn(t,at(95)-0.2));
   if(kg>0.95) chispas(t,at(90)+0.85,500,700,1.2);
-  raro({x:210,y:1440,s:0.8,t,disfraz:'cientifico',expr:t>at(93)?'terror':'asombro',brazos:t>at(93)?'cara':'senala',piernas:'quieto',sq:gelatina(t,at(93)),wob:wobble(t,at(93))});
+  raro({x:240,y:1440,s:0.8,t,disfraz:'cientifico',expr:t>at(93)?'terror':'asombro',brazos:t>at(93)?'cara':'senala',piernas:'quieto',sq:gelatina(t,at(93)),wob:wobble(t,at(93))});
   L('×32 MÁS MORTAL',540,430,popIn(t,at(90)),'panel',{tam:92,t,t0:at(90)}); }
 // S16 "¿Exagero? En 1986, en Cleveland,": Raro a cámara; calendario 1986
 function S16(t,sc){ lejanos(t,1220); pasto(t); const k=popIn(t,at(99));
-  raro({x:t<at(99)?540:330,y:1440,s:1.1,t,disfraz:'cientifico',expr:t<at(99)?'sospecha':'asombro',mira:t<at(99)?{x:0,y:0}:{x:760,y:900},brazos:t<at(99)?'jarras':'senala',piernas:'quieto',sq:gelatina(t,at(99)),wob:wobble(t,at(99))});
-  if(k>0) anio(700,980,1.1,k,t,at(100));
+  raro({x:t<at(99)?540:360,y:1440,s:1.0,t,disfraz:'cientifico',expr:t<at(99)?'sospecha':'asombro',mira:t<at(99)?{x:0,y:0}:{x:760,y:900},brazos:t<at(99)?'jarras':'senala',piernas:'quieto',sq:gelatina(t,at(99)),wob:wobble(t,at(99))});
+  if(k>0) anio(720,1150,1.0,k,t,at(100));
   L('CLEVELAND, EE. UU.',540,430,popIn(t,at(102)),'madera',{tam:66,t,t0:at(102)}); }
 // S17 "soltaron casi 1.5 millones de globos.": nube enorme de globos sobre la ciudad; puf a fiesta
-function S17(t,sc){ const n=Math.floor(lerp(20,80,easeOut(prog(t,at(103),1.4)))); cieloGlobos(t,n,{r0:18,r1:36,vel:300,seed:7,y1:1300}); multitud(540,1460,1100,3,t);
+function S17(t,sc){ const n=Math.floor(lerp(20,80,easeOut(prog(t,at(103),1.4)))); cieloGlobos(t,n,{r0:18,r1:36,vel:300,seed:7,y1:1300}); multitud(520,1460,840,3,t);
   const p=pufCambio(t,sc.start+0.03); raro({x:470,y:1440,s:0.95,t,disfraz:p.despues?'fiesta':'cientifico',spin:p.spin,expr:'risa',brazos:'arriba',piernas:'quieto',alto:Math.abs(Math.sin(t*7))*20,sq:gelatina(t,sc.start+0.37)});
   nubePuf(t,sc.start+0.08,470,1280,1.3); L('CASI 1.5 MILLONES',540,430,popIn(t,at(105)),'panel',{tam:84,t,t0:at(105)}); }
 // S18 "Se les vinieron encima: cerraron una pista del aeropuerto,": globos bajando sobre la pista; puf a controlador
@@ -326,11 +326,11 @@ function S20(t,sc){ lago(t,1150); const a=Math.sin(t*1.2)*0.5; ctx.save(); ctx.t
   raro({x:300,y:1460,s:0.9,t,disfraz:'playero',sinFlotador:true,sinLentes:true,expr:'apenado',manos:{i:[-40,-170],d:[40,-170]},piernas:'quieto'});
   L('BÚSQUEDA EN EL LAGO',540,430,popIn(t,at(126)),'panel',{tam:66,t,t0:at(126)}); }
 // S21 "Y nosotros seríamos más de 5,000 Clevelands.": la Tierra rodeada de globos; puf a astronauta
-function S21(t,sc){ const n=Math.floor(90*easeOut(prog(t,at(134),1.8))); tierra(560,900,250,t);
-  for(let i=0;i<n;i++){ const a=rand(i)*PI2, d=270+rand(i+1)*110; globo(560+Math.cos(a+t*0.15)*d,900+Math.sin(a+t*0.15)*d,14,GCOL[i%7],t,i,popIn(t,at(134)+i*0.015)); }
+function S21(t,sc){ const n=Math.floor(90*easeOut(prog(t,at(134),1.8))); tierra(520,900,230,t);
+  for(let i=0;i<n;i++){ const a=rand(i)*PI2, d=255+rand(i+1)*90; globo(520+Math.cos(a+t*0.15)*d,900+Math.sin(a+t*0.15)*d,14,GCOL[i%7],t,i,popIn(t,at(134)+i*0.015)); }
   ocupa(180,520,940,1280,1.2);
-  const p=pufCambio(t,sc.start+0.03); raro({x:250,y:1440,s:0.8,t,disfraz:p.despues?'astronauta':'playero',sinFlotador:true,spin:p.spin,expr:'asombro',mira:{x:560,y:900},brazos:'senala',piernas:'flota',alto:Math.sin(t*2)*20+30,sq:gelatina(t,sc.start+0.37)});
-  nubePuf(t,sc.start+0.08,250,1250,1.1); L('×'+contador(t,at(138),0.7,0,5000)+' CLEVELANDS',540,430,popIn(t,at(138)),'panel',{tam:80,t,t0:at(138)}); }
+  const p=pufCambio(t,sc.start+0.03); raro({x:320,y:1440,s:0.78,t,disfraz:p.despues?'astronauta':'playero',sinFlotador:true,spin:p.spin,expr:'asombro',mira:{x:560,y:900},brazos:'senala',piernas:'flota',alto:Math.sin(t*2)*20+30,sq:gelatina(t,sc.start+0.37)});
+  nubePuf(t,sc.start+0.08,320,1250,1.1); L('×'+contador(t,at(138),0.7,0,5000)+' CLEVELANDS',540,430,popIn(t,at(138)),'panel',{tam:80,t,t0:at(138)}); }
 // S22 "Pero lo peor no se ve.": plano cerrado, Raro susurra a cámara
 function S22(t,sc){ lejanos(t,1220); pasto(t); oscuridad(0.25); ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=5; for(let i=0;i<8;i++){ const y=900+i*40, x=200+((t*80+i*90)%600); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+40,y-20,x+80,y); ctx.stroke(); }
   raro({x:540,y:1440,s:1.0,t,disfraz:'astronauta',expr:'sospecha',mira:{x:0,y:0},manos:{i:[-40,-240],d:[178,-62]},piernas:'quieto',sq:gelatina(t,sc.start+0.05)}); }
@@ -369,7 +369,7 @@ window.FONDOS={1:{pal:'cielo',tipo:'ciudad'},2:{pal:'magenta',tipo:'cielo'},3:{p
   25:{pal:'violeta',tipo:'espacio'},26:{pal:'mandarina',tipo:'cerros'},27:{pal:'turquesa',tipo:'interior'},28:{pal:'cielo',tipo:'ciudad'}};
 window.TOMAS={1:{mov:'push',z:1.0},2:{mov:'sube',z:1.0},3:{mov:'push',z:1.1,foco:[540,1050]},4:{mov:'pull',z:1.1,foco:[460,1050]},5:{mov:'sube'},6:{mov:'push',z:1.35,foco:[560,1060]},
   7:{mov:'paneo-der'},8:{mov:'sube'},9:{mov:'push',z:1.1,foco:[520,1050]},10:{mov:'push',z:1.15,foco:[480,950]},11:{mov:'orbita'},12:{mov:'baja'},13:{mov:'paneo-izq'},14:{mov:'push',z:1.2,foco:[500,1150]},
-  15:{mov:'pull',z:1.1},16:{mov:'pull',z:1.4,foco:[540,1100]},17:{mov:'sube'},18:{mov:'paneo-der'},19:{mov:'push',z:1.1,foco:[540,1150]},20:{mov:'paneo-izq'},21:{mov:'orbita'},22:{mov:'push',z:1.2,foco:[540,1150]},
+  15:{mov:'fija',z:1.0},16:{mov:'pull',z:1.2,foco:[540,1150]},17:{mov:'sube'},18:{mov:'paneo-der'},19:{mov:'push',z:1.1,foco:[540,1150]},20:{mov:'paneo-izq'},21:{mov:'orbita'},22:{mov:'push',z:1.2,foco:[540,1150]},
   23:{mov:'pull',z:1.1},24:{mov:'sube'},25:{mov:'orbita'},26:{mov:'push',z:1.3,foco:[500,1100]},27:{mov:'pull',z:1.1},28:{mov:'push',z:1.0}};
 window.TRANS={2:'zoom',3:'bufanda',5:'latigazo',7:'bufanda',9:'zoom',12:'latigazo',13:'bufanda',15:'zoom',16:'latigazo',17:'bufanda',19:'latigazo',21:'zoom',23:'bufanda',25:'zoom',26:'latigazo',27:'bufanda',28:'zoom'};
 window.KEYWORDS=[7,8,18,28,32,38,40,44,56,63,67,76,80,90,98,100,105,115,122,129,138,142,153,165,176,180,182,191,196];
