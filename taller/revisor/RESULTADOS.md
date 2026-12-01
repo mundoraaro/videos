@@ -4,6 +4,65 @@ Lo actualiza el revisor una vez al día. Nunca inventes números: si una red no 
 Fuentes en Metricool (brandId 7811837): Facebook Reels `FBRE02,FBRE05,FBRE10,FBRE13` (fecha, texto, vistas, segundos promedio vistos); TikTok `TKPO02,TKPO05,TKPO07,TKPO13,TKPO15`; YouTube por canal `YTEV01,YTEV02` (por video devuelve vacío).
 Los videos se identifican por el texto del caption.
 
+## Corte del 1 dic 2026 (09:50)
+Fuentes: Buffer por publicación (métricas actualizadas el 30 nov 22:56 CDMX) y Metricool para Facebook (FBRE). Seg. prom. TK = averageTimeWatched de Buffer. "sin dato": la red todavía no lo devuelve (arbol, metro, celular, basura, dormir y fila aún no salen en YouTube; dormir y fila fallaron en YouTube por límite diario).
+
+| Video | Publicado TK (CDMX) | Vistas TikTok | Seg. prom. TK | Likes TK | Vistas YT | Vistas FB | Seg. vistos FB |
+|---|---|---|---|---|---|---|---|
+| mosquitos-001-v2 | 12 nov 16:03 | 3,972 | 19.98 | 168 | 2,693 | 1,007 | 12 |
+| bascula-001 | 17 nov 12:06 | 3,850 | 23.97 | 94 | 1,480 | 342 | 7 |
+| estacion-001 | 16 nov 18:04 | 3,741 | 18.08 | 97 | 1,265 | 0 | 0 |
+| gritar-001-v2 | 15 nov 09:05 | 3,529 | 24.51 | 85 | 2,635 | 1,723 | 19 |
+| arbol-todos-001-v2 | 29 nov 11:03 | 3,521 | 26.53 | 187 | sin dato | 505 | 24 |
+| laser-001-v2 | 15 nov 13:03 | 3,445 | 20.85 | 89 | 1,535 | 595 | 17 |
+| mexico-001-v2 | 14 nov 20:01 | 3,315 | 20.89 | 132 | 2,004 | 324 | 10 |
+| soplar-001-v2 | 15 nov 19:01 | 3,297 | 19.59 | 77 | 1,149 | 283 | 9 |
+| jalon-001-v2 | 14 nov 17:02 | 3,209 | 21.78 | 87 | 1,339 | 709 | 18 |
+| apolo-001-v2 | 13 nov 12:04 | 3,005 | 22.88 | 94 | 1,611 | 380 | 9 |
+| torre-001 | 12 nov 12:03 | 2,860 | 23.71 | 95 | 2,022 | 383 | 12 |
+| hielo-001-v2 | 13 nov 10:05 | 2,833 | 22.02 | 74 | 2,129 | 4,505 | 11 |
+| playa-todos-001-v2 | 22 nov 11:06 | 2,791 | 29.11 | 73 | 1,821 | 258 | 17 |
+| luna-todos-001 | 19 nov 15:03 | 2,640 | 15.87 | 74 | 20,422 | 250 | 11 |
+| mar-001-v2 | 14 nov 11:05 | 2,603 | 22.13 | 94 | 1,649 | 237 | 5 |
+| correr-todos-001 | 27 nov 12:04 | 2,441 | 24.85 | 78 | 1,862 | 1,307 | 22 |
+| peso-001 | 18 nov 12:07 | 1,954 | 19.31 | 55 | 1,098 | 1,177 | 19 |
+| avion-todos-001-v2 | 23 nov 12:06 | 1,372 | 25.84 | 55 | 2,645 | 237 | 6 |
+| taco-todos-001 | 21 nov 14:03 | 1,122 | 15.66 | 57 | 1,677 | 258 | 14 |
+| aguacate-001 | 21 nov 11:05 | 983 | 16.15 | 28 | 2,417 | 276 | 16 |
+| saturno-001 | 19 nov 19:03 | 900 | 10.99 | 28 | 1,063 | 251 | 4 |
+| aplaudir-todos-001-v2 | 24 nov 19:02 | 832 | 28.81 | 19 | 1,460 | 236 | 6 |
+| colibri-001-v2 | 13 nov 18:03 | 821 | 16.92 | 18 | 1,023 | 256 | 5 |
+| rayo-001 | 18 nov 15:03 | 804 | 14.7 | 26 | 1,226 | 237 | 4 |
+| estornudo-todos-001 | 27 nov 19:02 | 784 | 23.69 | 23 | 1,216 | 319 | 10 |
+| luz-todos-001-v2 | 20 nov 12:04 | 772 | 13.88 | 29 | 1,386 | 614 | 15 |
+| jupiter-001 | 17 nov 15:04 | 714 | 20.07 | 29 | 1,356 | 285 | 5 |
+| metro-todos-001-v2 | 29 nov 18:02 | 671 | 23.82 | 21 | sin dato | 286 | 15 |
+| atacama-001-v2 | 16 nov 20:30 | 605 | 16.57 | 15 | 992 | 248 | 6 |
+| agua-todos-001-v2 | 23 nov 19:03 | 604 | 25.43 | 23 | 1,800 | 356 | 15 |
+| tardigrado-001-v2 | 16 nov 12:05 | 560 | 12.2 | 13 | 1,045 | 258 | 5 |
+| todos-mano-001-v2 | 19 nov 12:05 | 556 | 14.23 | 17 | 2,023 | 253 | 9 |
+| cerdo-001-v2 | 17 nov 19:03 | 554 | 11.69 | 18 | 1,056 | 567 | 3 |
+| celular-todos-001-v2 | 28 nov 18:03 | 519 | 25.67 | 21 | sin dato | 252 | 5 |
+| chicxulub-001 | 11 nov 20:02 | 500 | 21.83 | 20 | 3,246 | 299 | 12 |
+| ciudad-todos-001-v2 | 20 nov 15:03 | 489 | 11.45 | 15 | 2,428 | 232 | 7 |
+| hierro-001-v2 | 26 nov 12:07 | 483 | 18.9 | 13 | 1,309 | 226 | 4 |
+| marte-001-v2 | 18 nov 19:04 | 447 | 9.61 | 22 | 968 | 239 | 3 |
+| basura-todos-001-v2 | 30 nov 12:06 | 437 | 21.32 | 21 | sin dato | 204 | 9 |
+| dormir-todos-001-v2 | 25 nov 12:04 | 431 | 19.74 | 14 | sin dato | 302 | 12 |
+| alberca-todos-001-v2 | 24 nov 12:01 | 416 | 20.86 | 7 | 1,451 | 233 | 4 |
+| venus-002-v2 | 22 nov 18:03 | 413 | 14.22 | 18 | 1,290 | 274 | 6 |
+| fila-todos-001-v2 | 26 nov 19:01 | 368 | 19.71 | 24 | sin dato | 278 | 5 |
+| carbon-001-v2 | 28 nov 11:06 | 318 | 16.5 | 8 | 542 | 214 | 4 |
+| emus-001 | 11 nov 18:41 | 217 | 12.77 | 11 | 1,225 | 229 | 6 |
+| nutrias-001 | 12 nov 10:05 | 144 | 30.42 | 4 | 1,691 | 5 | 17 |
+
+Lectura rápida (solo números):
+- arbol-todos es el mejor arranque de la cuenta en TikTok: 3,521 vistas en ≈2 días, 26.53 s prom. y 187 likes (récord de likes); en Facebook 505 vistas y 24 s vistos (el promedio de segundos más alto en FB).
+- correr-todos sube a 1,307 vistas en Facebook (de 230) y 1,862 en YouTube.
+- metro (671), celular (519) y basura (437) arrancaron flojos en TikTok; carbon (Planetas) 318 en TikTok y 542 en YouTube.
+- luna-todos llega a 20,422 vistas en YouTube.
+- Buffer volvió a cambiar el promedio visto en TikTok de algunos videos (luna 15.87 s contra 28.27; taco 15.66 contra 25.75; aguacate 16.15 contra 28.84); se anota tal como lo devuelve.
+
 ## Corte del 28 nov 2026 (09:50)
 Fuentes: Buffer por publicación (métricas actualizadas entre el 27 nov 21:07 y el 28 nov 01:53 CDMX) y Metricool para Facebook (FBRE). Seg. prom. TK = averageTimeWatched de Buffer. "sin dato": la red todavía no lo devuelve (hierro, dormir, alberca, fila, correr y estornudo aún no salen en YouTube; estornudo aún sin dato en Facebook).
 
