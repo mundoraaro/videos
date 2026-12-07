@@ -4,6 +4,28 @@ Lo actualiza el revisor una vez al día. Nunca inventes números: si una red no 
 Fuentes en Metricool (brandId 7811837): Facebook Reels `FBRE02,FBRE05,FBRE10,FBRE13` (fecha, texto, vistas, segundos promedio vistos); TikTok `TKPO02,TKPO05,TKPO07,TKPO13,TKPO15`; YouTube por canal `YTEV01,YTEV02` (por video devuelve vacío).
 Los videos se identifican por el texto del caption.
 
+## Corte del 7 dic 2026 (09:40) — semanal
+Fuente: Buffer por publicación (includeMetrics), publicaciones enviadas del 30 nov al 7 dic. "—": esa red no publicó el video en la ventana. aire en TikTok aún marca 0 (Buffer no ha actualizado métricas).
+
+| Video | Vistas TikTok | Likes TK | Vistas YT | Likes YT |
+|---|---|---|---|---|
+| apagar-todos-001-v2 | 5,013 | 153 | 1,941 | 47 |
+| bostezar-todos-001 | 952 | 20 | 1,457 | 32 |
+| licuadora-todos-001-v2 | 758 | 18 | 1,218 | 15 |
+| zurdos-todos-001-v2 | 483 | 16 | 1,458 | 25 |
+| basura-todos-001-v2 | 462 | 22 | 1,105 | 14 |
+| reir-todos-001-v2 | 348 | 16 | 2,070 | 21 |
+| globos-todos-001-v2 | 345 | 8 | 1,212 | 15 |
+| aire-todos-001 | 0 | 0 | 1,217 | 20 |
+| arbol-todos-001-v2 | — | — | 1,854 | 35 |
+| dormir-todos-001-v2 | — | — | 1,409 | 30 |
+| celular-todos-001-v2 | — | — | 1,377 | 25 |
+| estornudo-todos-001 | — | — | 1,327 | 22 |
+| metro-todos-001-v2 | — | — | 1,214 | 26 |
+| carbon-001-v2 | — | — | 1,189 | 31 |
+
+Conclusión: YouTube se mantiene estable (~1.1–2.1 K por video), pero TikTok cayó a ~350–950 por video salvo apagar (5 K, gancho visual de "2,000 estrellas"): el gancho con imagen sorprendente concreta sigue siendo lo que rompe en TikTok.
+
 ## Corte del 1 dic 2026 (09:50)
 Fuentes: Buffer por publicación (métricas actualizadas el 30 nov 22:56 CDMX) y Metricool para Facebook (FBRE). Seg. prom. TK = averageTimeWatched de Buffer. "sin dato": la red todavía no lo devuelve (arbol, metro, celular, basura, dormir y fila aún no salen en YouTube; dormir y fila fallaron en YouTube por límite diario).
 
