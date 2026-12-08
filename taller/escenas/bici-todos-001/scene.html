@@ -38,7 +38,10 @@ function captions(t){
   ctx.font=fuente(size); let sp=ctx.measureText(' ').width, ws=widths(), total=ws.reduce((a,b)=>a+b,0)+sp*1.25*(ch.length-1);
   if(total>800){size=Math.floor(size*800/total); ctx.font=fuente(size); sp=ctx.measureText(' ').width; ws=widths(); total=ws.reduce((a,b)=>a+b,0)+sp*1.25*(ch.length-1);}
   if(CAPPOS[ci]==null) CAPPOS[ci]=lugarCaption(total,size*1.25);
-  const y=CAPPOS[ci]; let x=540-total/2; const s0=W[ch[0]].s-0.05;
+  // v2: el caption nunca comparte franja con un letrero (revisión 8 dic)
+  let y=CAPPOS[ci]; { const hh=size*1.25; let fondo=0; for(const b of (window.CHECK||[])) if(b[0]==='letrero') fondo=Math.max(fondo,b[4]);
+    if(fondo>0 && y-hh/2<fondo+36){ y=Math.ceil((fondo+36+hh/2)/10)*10; CAPPOS[ci]=Math.max(CAPPOS[ci],y); } }
+  let x=540-total/2; const s0=W[ch[0]].s-0.05;
   ctx.textBaseline='middle'; ctx.textAlign='center'; ctx.lineJoin='round';
   ch.forEach((i,n)=>{const w=words[n], wd=ws[n], kw=KW.includes(i); const ws_=n<2?Math.max(0,s0):W[i].s;
     const k=t<ws_?0:(kw?popIn(t,ws_,0.22):back((t-ws_)/0.16));
@@ -64,7 +67,7 @@ function chk(tag,x0,y0,x1,y1){ const m=ctx.getTransform(); const P=[[x0,y0],[x1,
 let CUR=1;
 // Letrero en coordenadas de PANTALLA, compensando el zoom de la toma (soplar-001-v2).
 function L(txt,x,y,k,tipo='madera',opts={}){ let tam=opts.tam||72; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.font=fuente(tam); let w=ctx.measureText(txt).width+tam*1.2; const maxW=700;
-  if(w>maxW){ tam*=maxW/w; w=maxW; } x=clamp(x,170+w/2,910-w/2); y=clamp(y,390,520);
+  if(w>maxW){ tam*=maxW/w; w=maxW; } x=clamp(x,170+w/2,910-w/2); y=clamp(y,330,520);
   letrero(txt,x,y,k,tipo,{sinPalo:!opts.palo,...opts,tam}); if(k>0.5) chk('letrero',x-w/2,y-tam*0.85,x+w/2,y+tam*0.85); ctx.restore(); }
 function calendario(x,y,s,k,t,t0,hasta,d,txt='DÍAS'){ if(k<=0) return; ocupa(x-120*s,y-150*s,x+120*s,y+140*s,1.1); chk('obj',x-120*s,y-160*s,x+120*s,y+140*s); ctx.save(); ctx.translate(x,y); ctx.scale(s*k,s*k);
   ctx.fillStyle='#FFFFFF'; rr(-120,-140,240,280,22); ctx.fill(); ctx.fillStyle='#FF4D5E'; rr(-120,-140,240,70,22); ctx.fill(); ctx.fillRect(-120,-100,240,30);
@@ -384,117 +387,117 @@ function bicisTierra(t,sc,n=10,r=240){ tierra(540,1020,r,t); for(let i=0;i<n;i++
 function escenaGancho(t,sc,fin){ lejanos(t,1200); camino(t,1440);
   for(let i=0;i<4;i++){ if(i===3) continue; const x=[140,280,830][i], y=1360+(i%2)*20; miniBici(x,y,0.42,t,i+1); }
   enBici({x:540,y:1500,s:1.0,t,expr:fin?'sospecha':'feliz',mira:fin?{x:0,y:0}:undefined,sq:0.04*Math.sin(t*14),wob:wobble(t,sc.start+0.05,0.5)});
-  L2('8 MIL MILLONES','PEDALEANDO',1,440,t,-1);
+  L2('8 MIL MILLONES','PEDALEANDO',1,350,t,-1);
   if(!fin){ lineasVelocidad(t,at(0)+0.02,540,1200); chispas(t,at(4),540,1350,1.0,'#D7FF3D'); } }
 function S1(t,sc){ escenaGancho(t,sc,false); }
 function S1b(t,sc){ escenaGancho(t,sc,false); }
 // S2 "y ni así prenderíamos el mundo!": la Tierra de noche con un foco apagado
 function S2(t,sc){ tierra(560,1060,300,t); oscuridad(0.7); foco(560,760,1.3,t<at(13)?0.6+0.4*Math.sin(t*30):0,t);
   enBici({x:220,y:1490,s:0.5,t,expr:t>at(13)?'yavalio':'asombro',sq:gelatina(t,at(13)),wob:wobble(t,at(13))});
-  L('¿NI ASÍ?',540,440,popIn(t,at(9)),'madera',{tam:100,t,t0:at(9)}); ocupa(400,620,720,1360,1.2); }
+  L('¿NI ASÍ?',540,350,popIn(t,at(9)),'madera',{tam:100,t,t0:at(9)}); ocupa(400,620,720,1360,1.2); }
 // S3 "¿Todo el planeta arriba de una bici?": la Tierra rodeada de bicis
 function S3(t,sc){ bicisTierra(t,sc,10,240); raro({x:830,y:1470,s:0.45,t,disfraz:CICLISTA,espejo:true,expr:'risa',brazos:'senala',piernas:'quieto',sq:gelatina(t,at(20)),wob:wobble(t,at(20))});
-  L('TODO EL PLANETA',540,440,popIn(t,at(16)),'panel',{tam:84,t,t0:at(16)}); }
+  L('TODO EL PLANETA',540,350,popIn(t,at(16)),'panel',{tam:84,t,t0:at(16)}); }
 // S4 "Ponle un generador a cada una.": bici fija + generador + foco que se prende
 function S4(t,sc){ lejanos(t,1200); suelo(); const on=t>at(23)?1:0; generador(830,1430,1.0,t,on); cable(830,1330,840,900,t,on); foco(840,820,1.0,on,t);
   enBici({x:380,y:1440,s:0.95,t,expr:on?'feliz':'asombro',sq:gelatina(t,at(23)),wob:wobble(t,at(23))}); cable(500,1360,740,1380,t,on);
-  L('UN GENERADOR',480,440,popIn(t,at(23)),'madera',{tam:84,t,t0:at(23)}); }
+  L('UN GENERADOR',480,350,popIn(t,at(23)),'madera',{tam:84,t,t0:at(23)}); }
 // S5 "Un ciclista aficionado aguanta una hora": reloj, Raro pedalea
 function S5(t,sc){ lejanos(t,1180); camino(t,1440); reloj(790,960,1.3,t,6);
   enBici({x:400,y:1490,s:1.0,t,vel:1.4,expr:'orgullo',sq:0.04*Math.sin(t*16),wob:wobble(t,sc.start+0.05)});
-  L2('1 HORA','CICLISTA AFICIONADO',popIn(t,at(28)),440,t,at(28)); }
+  L2('1 HORA','CICLISTA AFICIONADO',popIn(t,at(28)),350,t,at(28)); }
 // S6 "a 175 watts.": medidor con la aguja subiendo
 function S6(t,sc){ lejanos(t,1200); suelo(); medidor(700,1180,1.2,0.35*easeOut(prog(t,at(34),0.8)),t);
   enBici({x:300,y:1480,s:0.75,t,vel:1.6,expr:'asombro',sq:gelatina(t,at(35)),wob:wobble(t,at(35))}); sudor(280,1380,0.46,t,2);
-  L2('175 WATTS','POR PERSONA',popIn(t,at(34)),440,t,at(34)); }
+  L2('175 WATTS','POR PERSONA',popIn(t,at(34)),350,t,at(34)); }
 // S7 "No alcanza ni para una plancha.": plancha tachada, Raro "ya valió"
 function S7(t,sc){ lejanos(t,1200); suelo(); plancha(720,1300,1.3,t); ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.restore(); tache(720,1180,120,popIn(t,at(41)));
   raro({x:290,y:1460,s:0.7,t,disfraz:CICLISTA,expr:'yavalio',brazos:'jarras',piernas:'quieto',sq:gelatina(t,at(41)),wob:wobble(t,at(41))});
-  L('NI PARA UNA PLANCHA',540,440,popIn(t,at(41)),'madera',{tam:80,t,t0:at(41)}); }
+  L('NI PARA UNA PLANCHA',540,350,popIn(t,at(41)),'madera',{tam:80,t,t0:at(41)}); }
 // S8 "Pero por 8 mil millones…": cascada de bicis
 function S8(t,sc){ lejanos(t,1150); ocupa(120,640,960,1400,0.9);
   cascada(t,at(43),12,(x,y,k,i)=>miniBici(x,y+120,0.4*k,t,i),{x0:250,y0:760,cols:3,dx:260,dy:200,cada:0.07});
   raro({x:840,y:1480,s:0.4,t,disfraz:CICLISTA,espejo:true,expr:'asombro',brazos:'cara',piernas:'quieto',sq:gelatina(t,at(44)),wob:wobble(t,at(44))});
-  L('× 8 MIL MILLONES',540,440,popIn(t,at(44)),'panel',{tam:86,t,t0:at(44)}); }
+  L('× 8 MIL MILLONES',540,350,popIn(t,at(44)),'panel',{tam:86,t,t0:at(44)}); }
 // S9 "¡1,400 gigawatts!": contador gigante, rayos, Raro brinca
 function S9(t,sc){ lejanos(t,1200); suelo(); for(let i=0;i<5;i++){ const k=popIn(t,at(46)+i*0.08); if(k>0) rayito(200+i*170,1000+Math.sin(t*6+i)*20,1.3*k); }
   const b=brinco(t,at(47)); raro({x:540,y:1470,s:0.6,t,disfraz:CICLISTA,expr:'asombro',brazos:'arriba',piernas:'quieto',alto:b.alto,sq:b.sq,wob:wobble(t,at(47))});
-  if(t>at(46)) lineasVelocidad(t,at(46),540,1100); L2('1,400','GIGAWATTS',popIn(t,at(46)),440,t,at(46)); }
+  if(t>at(46)) lineasVelocidad(t,at(46),540,1100); L2('1,400','GIGAWATTS',popIn(t,at(46)),350,t,at(46)); }
 // S10 "Como 60 presas de las Tres Gargantas,": cascada de presitas
 function S10(t,sc){ lejanos(t,1180); ocupa(100,700,980,1380,0.9);
   cascada(t,at(49),9,(x,y,k,i)=>presa(x,y+130,200,150,t,k),{x0:260,y0:780,cols:3,dx:280,dy:190,cada:0.08});
   raro({x:200,y:1480,s:0.38,t,disfraz:CICLISTA,expr:'asombro',brazos:'senala',piernas:'quieto',sq:gelatina(t,at(49)),wob:wobble(t,at(49))});
-  L2('60 PRESAS','DE TRES GARGANTAS',popIn(t,at(49)),440,t,at(49)); }
+  L2('60 PRESAS','DE TRES GARGANTAS',popIn(t,at(49)),350,t,at(49)); }
 // S11 "la planta más grande del mundo.": una presa gigante, Raro diminuto
 function S11(t,sc){ lejanos(t,1150); suelo(); presa(540,1360,880,620,t,popIn(t,sc.start+0.02));
   raro({x:860,y:1480,s:0.3,t,disfraz:CICLISTA,espejo:true,expr:'asombro',brazos:'cara',piernas:'quieto',sq:gelatina(t,at(58)),wob:wobble(t,at(58))});
-  L('LA MÁS GRANDE DEL MUNDO',540,440,popIn(t,at(57)),'piedra',{tam:76,t,t0:at(57)}); }
+  L('LA MÁS GRANDE DEL MUNDO',540,350,popIn(t,at(57)),'piedra',{tam:76,t,t0:at(57)}); }
 // S12 "¡Luz para más de 30 Méxicos!": ciudad que se ilumina, confeti
 function S12(t,sc){ edificios(t,1-easeOut(prog(t,at(61),0.8)),1300); suelo();
   enBici({x:540,y:1490,s:0.6,t,expr:'risa',sq:gelatina(t,at(66)),wob:wobble(t,at(66))}); confeti(t,at(66),18);
-  L2('LUZ PARA','+30 MÉXICOS',popIn(t,at(65)),440,t,at(65)); }
+  L2('LUZ PARA','+30 MÉXICOS',popIn(t,at(65)),350,t,at(65)); }
 // S13 "¿Entonces sí prendemos el mundo?": Raro orgulloso, signos de interrogación
 function S13(t,sc){ lejanos(t,1200); camino(t,1440);
   enBici({x:540,y:1500,s:0.9,t,expr:'orgullo',sq:gelatina(t,at(69)),wob:wobble(t,at(69))});
   interrogacion(220,1000,1,popIn(t,at(68)),t); interrogacion(860,940,1.2,popIn(t,at(70)),t);
-  L('¿PRENDEMOS EL MUNDO?',540,440,popIn(t,at(69)),'panel',{tam:80,t,t0:at(69)}); }
+  L('¿PRENDEMOS EL MUNDO?',540,350,popIn(t,at(69)),'panel',{tam:80,t,t0:at(69)}); }
 // S14 "Pues no.": cerrado a Raro, mira a cámara
 function S14(t,sc){ lejanos(t,1200); suelo();
   raro({x:540,y:1450,s:1.0,t,disfraz:CICLISTA,expr:'sospecha',mira:{x:0,y:0},brazos:'jarras',piernas:'quieto',sq:gelatina(t,at(73)),wob:wobble(t,at(73))});
-  L('PUES NO',540,440,popIn(t,at(73)),'madera',{tam:110,t,t0:at(73)}); }
+  L('PUES NO',540,350,popIn(t,at(73)),'madera',{tam:110,t,t0:at(73)}); }
 // S15 "El planeta usa, en promedio,": la Tierra brillando con torres
 function S15(t,sc){ tierra(540,1050,280,t); torre(160,1480,0.7,t); torre(920,1480,0.7,t);
   raro({x:540,y:1490,s:0.36,t,disfraz:CICLISTA,expr:'asombro',brazos:'senala',piernas:'quieto',mira:{x:540,y:1000},sq:gelatina(t,at(76)),wob:wobble(t,at(76))});
-  L('EL PLANETA USA…',540,440,popIn(t,at(75)),'panel',{tam:88,t,t0:at(75)}); ocupa(260,760,820,1340,1.2); }
+  L('EL PLANETA USA…',540,350,popIn(t,at(75)),'panel',{tam:88,t,t0:at(75)}); ocupa(260,760,820,1340,1.2); }
 // S16 "unos 3,400 gigawatts, todo el tiempo.": medidor al tope, rojo
 function S16(t,sc){ lejanos(t,1200); suelo(); medidor(660,1200,1.3,0.2+0.78*easeOut(prog(t,at(80),0.9)),t);
   raro({x:260,y:1460,s:0.62,t,disfraz:CICLISTA,expr:t>at(81)?'terror':'asombro',brazos:'cara',piernas:'quieto',sq:gelatina(t,at(81)),wob:wobble(t,at(81))});
-  L2('3,400 GW','TODO EL TIEMPO',popIn(t,at(80)),440,t,at(80)); if(t>at(81)) sudor(260,1460,0.62,t,2); }
+  L2('3,400 GW','TODO EL TIEMPO',popIn(t,at(80)),350,t,at(80)); if(t>at(81)) sudor(260,1460,0.62,t,2); }
 // S17 "Con todos pedaleando, no llegamos ni a la mitad.": barras bicis vs mundo
 function S17(t,sc){ lejanos(t,1200); suelo(); const m=1-(1-0)*0; barra(400,1300,170,600*0.41,'#D7FF3D','BICIS',prog(t,at(87),0.6)); barra(680,1300,170,600,'#FF4D5E','MUNDO',prog(t,at(85),0.6));
   ctx.setLineDash([18,14]); ctx.strokeStyle='#FFFFFF'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(280,1000); ctx.lineTo(800,1000); ctx.stroke(); ctx.setLineDash([]);
   raro({x:840,y:1480,s:0.4,t,disfraz:CICLISTA,espejo:true,expr:t>at(93)?'llanto':'sospecha',brazos:'cara',piernas:'quieto',sq:gelatina(t,at(93)),wob:wobble(t,at(93))});
-  L('NI LA MITAD',540,440,popIn(t,at(93)),'madera',{tam:100,t,t0:at(93)}); }
+  L('NI LA MITAD',540,350,popIn(t,at(93)),'madera',{tam:100,t,t0:at(93)}); }
 // S18 "Y eso, solo una hora:": reloj gira rápido, Raro pedalea desesperado
 function S18(t,sc){ lejanos(t,1180); camino(t,1440); reloj(800,950,1.2,t,14);
   enBici({x:400,y:1490,s:1.0,t,vel:2.5,expr:'terror',sq:0.05*Math.sin(t*20),wob:wobble(t,sc.start+0.05)}); sudor(380,1350,0.62,t,3);
-  L('SOLO 1 HORA',540,440,popIn(t,at(97)),'panel',{tam:96,t,t0:at(97)}); }
+  L('SOLO 1 HORA',540,350,popIn(t,at(97)),'panel',{tam:96,t,t0:at(97)}); }
 // S19 "después nadie siente las piernas.": Raro tirado junto a la bici
 function S19(t,sc){ lejanos(t,1200); suelo(); bici(720,1440,0.85,0);
   raro({x:330,y:1470,s:0.75,t,disfraz:CICLISTA,expr:'llanto',brazos:'arriba',piernas:'quieto',tilt:-0.5,sq:0.25+gelatina(t,at(100)),wob:wobble(t,at(100))}); estrellitas(t,at(101),330,1130);
-  L('ADIÓS PIERNAS',540,440,popIn(t,at(101)),'madera',{tam:96,t,t0:at(101)}); }
+  L('ADIÓS PIERNAS',540,350,popIn(t,at(101)),'madera',{tam:96,t,t0:at(101)}); }
 // S20 "Una hora de todo el planeta sudando…": Tierra con gotas
 function S20(t,sc){ bicisTierra(t,sc,8,230); for(let i=0;i<8;i++){ const u=((t*1.2+i/8)%1); const a=i*0.8; gota(540+Math.cos(a)*(260+u*120),1020+Math.sin(a)*(260+u*120),1.4); }
   raro({x:200,y:1480,s:0.4,t,disfraz:CICLISTA,expr:'yavalio',brazos:'cara',piernas:'quieto',sq:gelatina(t,at(110)),wob:wobble(t,at(110))});
-  L('EL PLANETA SUDANDO',540,440,popIn(t,at(107)),'panel',{tam:84,t,t0:at(107)}); }
+  L('EL PLANETA SUDANDO',540,350,popIn(t,at(107)),'panel',{tam:84,t,t0:at(107)}); }
 // S21 "alcanza para unos 25 minutos de luz.": ciudad que se apaga, reloj 25 min
 function S21(t,sc){ edificios(t,easeOut(prog(t,at(115),1.4)),1300); suelo(); window.CAL_DESDE=25; calendario(780,1060,1.0,popIn(t,at(114)),t,at(114),25,1.0,'MINUTOS');
   raro({x:300,y:1470,s:0.6,t,disfraz:CICLISTA,expr:'sospecha',brazos:'jarras',piernas:'quieto',sq:gelatina(t,at(117)),wob:wobble(t,at(117))});
-  L('25 MINUTOS DE LUZ',540,440,popIn(t,at(114)),'madera',{tam:84,t,t0:at(114)}); }
+  L('25 MINUTOS DE LUZ',540,350,popIn(t,at(114)),'madera',{tam:84,t,t0:at(114)}); }
 // S22 "¿Y si todos fuéramos ciclistas profesionales,": puf a pro
 function S22(t,sc){ lejanos(t,1180); camino(t,1440); const p=pufCambio(t,at(121));
   enBici({x:540,y:1500,s:0.95,t,vel:1.8,disfraz:p.despues?PRO:CICLISTA,spin:p.spin,expr:'orgullo',sq:gelatina(t,at(122)),wob:wobble(t,at(122))});
-  nubePuf(t,at(121)+0.08,520,1260,1.1); L('¿Y SI FUÉRAMOS PROS?',540,440,popIn(t,at(122)),'panel',{tam:80,t,t0:at(122)}); }
+  nubePuf(t,at(121)+0.08,520,1260,1.1); L('¿Y SI FUÉRAMOS PROS?',540,350,popIn(t,at(122)),'panel',{tam:80,t,t0:at(122)}); }
 // S23 "de 350 watts?": medidor más alto
 function S23(t,sc){ lejanos(t,1200); suelo(); medidor(700,1180,1.2,0.7*easeOut(prog(t,at(125),0.7)),t);
   enBici({x:300,y:1480,s:0.75,t,vel:2.2,disfraz:PRO,expr:'orgullo',sq:gelatina(t,at(126)),wob:wobble(t,at(126))});
-  L2('350 WATTS','CICLISTA PRO',popIn(t,at(125)),440,t,at(125)); }
+  L2('350 WATTS','CICLISTA PRO',popIn(t,at(125)),350,t,at(125)); }
 // S24 "Tampoco. Nos quedamos en el 80%.": barras otra vez
 function S24(t,sc){ lejanos(t,1200); suelo(); barra(400,1300,170,600*0.82,'#FFD23F','PROS',prog(t,at(129),0.7)); barra(680,1300,170,600,'#FF4D5E','MUNDO',1);
   ctx.setLineDash([18,14]); ctx.strokeStyle='#FFFFFF'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(280,700); ctx.lineTo(800,700); ctx.stroke(); ctx.setLineDash([]);
   raro({x:840,y:1480,s:0.4,t,disfraz:PRO,espejo:true,expr:'yavalio',brazos:'jarras',piernas:'quieto',sq:gelatina(t,at(127)),wob:wobble(t,at(127))});
-  L2('TAMPOCO','80 %',popIn(t,at(127)),440,t,at(127)); }
+  L2('TAMPOCO','80 %',popIn(t,at(127)),350,t,at(127)); }
 // S25 "Mejor apaga el foco.": click, foco se apaga, Raro mira a cámara
 function S25(t,sc){ lejanos(t,1200); suelo(); const off=t>at(134); foco(760,980,1.5,off?0:1,t); if(off) oscuridad(0.35);
   raro({x:380,y:1460,s:0.8,t,disfraz:PRO,expr:'sospecha',mira:{x:0,y:0},brazos:'senala',piernas:'quieto',sq:gelatina(t,at(134)),wob:wobble(t,at(134))});
-  L('APAGA EL FOCO',540,440,popIn(t,at(133)),'madera',{tam:96,t,t0:at(133)}); }
+  L('APAGA EL FOCO',540,350,popIn(t,at(133)),'madera',{tam:96,t,t0:at(133)}); }
 // S26 adelanto: "La siguiente parte: 8 mil millones de velas prendidas."
 function S26(t,sc){ lejanos(t,1200); suelo(); const p=pufCambio(t,sc.start+0.05); vela(740,1440,1.0,t);
   raro({x:330,y:1450,s:0.68,t,disfraz:p.despues?CICLISTA:PRO,spin:p.spin,expr:'feliz',brazos:'saluda',piernas:'quieto',sq:gelatina(t,sc.start+0.4),wob:wobble(t,sc.start+0.4)});
-  nubePuf(t,sc.start+0.1,330,1260,1.1); L3('PARTE 42','VELAS','TODOS A LA VEZ',popIn(t,at(137)),420,t,at(137)); }
+  nubePuf(t,sc.start+0.1,330,1260,1.1); L3('PARTE 42','VELAS','TODOS A LA VEZ',popIn(t,at(137)),370,t,at(137)); }
 function S26b(t,sc){ lejanos(t,1200); suelo(); for(let i=0;i<5;i++) vela(180+i*180,1440,0.55+0.15*(i===2),t+i);
   raro({x:540,y:1480,s:0.4,t,disfraz:CICLISTA,expr:'risa',brazos:'saluda',piernas:'quieto',sq:gelatina(t,at(143)),wob:wobble(t,at(143))});
-  L3('PARTE 42','VELAS','TODOS A LA VEZ',1,420,t,-1); }
+  L3('PARTE 42','VELAS','TODOS A LA VEZ',1,370,t,-1); }
 function S27(t,sc){ escenaGancho(t,sc,true); nubePuf(t,sc.start+0.05,520,1260,1.1); }
 function fijaCap(){ for(let c=0;c<CH.length;c++) if(CH[c].some(i=>i>=137&&i<=144)) CAPPOS[c]=660; }
 
