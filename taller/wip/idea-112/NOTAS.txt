@@ -1,1 +1,0 @@
-id: subir-todos-001 (Parte 44). Voz Speko synthesis_id 6af6604c-2eb9-4770-92ba-4a61f2f2c7b6. Para retomar: ffmpeg -i voz.mp3 voz.wav en taller/trabajo/subir-todos-001
