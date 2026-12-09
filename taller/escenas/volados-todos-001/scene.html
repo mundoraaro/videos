@@ -586,10 +586,10 @@ const T0={1:{mov:'push',z:1.12,foco:[540,1250]},'1b':{mov:'push',z:1.4,foco:[560
   21:{mov:'orbita'},22:{mov:'push',z:1.25,foco:[540,1150]},23:{mov:'pull',z:1.15,foco:[540,1150]},24:{mov:'push',z:1.25,foco:[560,1250]},25:{mov:'paneo-izq'},26:{mov:'pull',z:1.2,foco:[540,1200]},27:{mov:'push',z:1.3,foco:[460,1150]},
   28:{mov:'paneo-der'},29:{mov:'push',z:1.2,foco:[540,1200]},30:{mov:'push',z:1.1,foco:[540,1250]},31:{mov:'push',z:1.12,foco:[540,1250]}};
 const R0={'1b':'zoom',2:'latigazo',3:'bufanda',4:'zoom',5:'latigazo',6:'bufanda',7:'zoom',8:'latigazo',9:'bufanda',10:'zoom',11:'latigazo',12:'bufanda',13:'zoom',14:'latigazo',15:'bufanda',16:'zoom',18:'latigazo',19:'bufanda',20:'zoom',21:'latigazo',22:'zoom',23:'bufanda',24:'latigazo',25:'zoom',26:'bufanda',27:'latigazo',28:'zoom',30:'bufanda'};
-const ORDER=[[S1,1],[S1b,'1b'],[S2,2],[S3,3],[S4,4],[S5,5],[S6,6],[S7,7],[S8,8],[S9,9],[S10,10],[S11,11],[S12,12],[S13,13],[S14,14],[S15,15],[S16,16],[S17,17],[S18,18],[S19,19],[S20,20],[S21,21],[S22,22],[S23,23],[S24,24],[S25,25],[S26,26],[S27,27],[S28,28],[S29,29],[S30,30],[S31,31]];
+const ORDER=[[S1,1],[S1b,'1b'],[S2,2],[S3,3],[S4,4],[S5,5],[S6,6],[S7,7],[S8,8],[S9,9],[S10,10],[S11,11],[S12,12],[S13,13],[S14,14],[S15,15],[S16,16],[S17,17],[S18,18],[S19,19],[S20,20],[S21,21],[S22,22],[S23,23],[S24,24],[S25,25],[S26,26],[S27,27],[S30,30],[S31,31]];
 window.SCENES=ORDER.map(([f],i)=>(t,sc)=>{CUR=i+1; CHECK=[]; f(t,sc);});
 window.FONDOS={}; window.TOMAS={}; window.TRANS={}; ORDER.forEach(([f,k],i)=>{ window.FONDOS[i+1]=F0[k]; window.TOMAS[i+1]=T0[k]; if(R0[k]) window.TRANS[i+1]=R0[k]; });
-window.KEYWORDS=[0,16,24,27,32,40,49,54,59,63,71,74,85,87,92,96,107,109,115,123,130,135,142,149,157];
+window.KEYWORDS=[0,16,24,27,32,40,49,54,59,63,71,74,85,87,92,96,107,109,115,123,130,135,142,149];
 window.SHAKES=[0,16,27,32,63,87,92,115,130,142];
 window.FLASHES=[[16,'#FFFFFF'],[32,'#D7FF3D'],[87,'#FFFFFF'],[115,'#D7FF3D'],[130,'#FFFFFF']];
 </script></body></html>
