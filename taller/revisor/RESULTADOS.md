@@ -4,6 +4,21 @@ Lo actualiza el revisor una vez al día. Nunca inventes números: si una red no 
 Fuentes en Metricool (brandId 7811837): Facebook Reels `FBRE02,FBRE05,FBRE10,FBRE13` (fecha, texto, vistas, segundos promedio vistos); TikTok `TKPO02,TKPO05,TKPO07,TKPO13,TKPO15`; YouTube por canal `YTEV01,YTEV02` (por video devuelve vacío).
 Los videos se identifican por el texto del caption.
 
+## Corte del 28 dic 2026 (09:40) — semanal
+Fuente: Buffer por publicación (includeMetrics), publicaciones enviadas del 21 al 28 dic. "—": esa red no publicó el video en la ventana.
+
+| Video | Vistas TikTok | Likes TK | Vistas YT | Likes YT |
+|---|---|---|---|---|
+| Parte 57 lágrimas | 439 | 13 | 760 | 25 |
+| Parte 56 hipo | 376 | 17 | — | — |
+| Parte 55 leche | 446 | 13 | 1,145 | 15 |
+| Parte 54 cortes de pelo | 379 | 10 | 1,098 | 27 |
+| Parte 53 palomitas | 416 | 13 | 997 | 13 |
+| Parte 52 cepillarse | — | — | 1,118 | 21 |
+| Parte 50 chicle | — | — | 1,264 | 13 |
+
+**Conclusión:** la serie TODOS se estancó en ~400 vistas en TikTok (contra ~3–5 K a principios de diciembre) y ~1 K en YouTube; urge un gancho más fuerte o un tema nuevo, y YouTube solo deja 1 publicación al día (el resto se atrasa).
+
 ## Corte del 7 dic 2026 (09:40) — semanal
 Fuente: Buffer por publicación (includeMetrics), publicaciones enviadas del 30 nov al 7 dic. "—": esa red no publicó el video en la ventana. aire en TikTok aún marca 0 (Buffer no ha actualizado métricas).
 
