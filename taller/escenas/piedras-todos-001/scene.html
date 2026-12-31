@@ -196,7 +196,7 @@ function escenaGancho(t,sc,fin){ playa(t,1040); caraMar(720,1150,0.9,t,'dormido'
   L2('8 MIL MILLONES','DE PIEDRAS AL MAR',1,440,t,-1);
   lineasVelocidad(t,t0+1.05,760,1160); chispas(t,t0+1.05,760,1140,1.1,COL.lime);
   if(fin && t>=at(161)){ L('¿Y EL MAR? ZZZ',540,560,0,'panel'); } }
-function S1(t,sc){ const pu=pulso(t,[0,at(3),at(5)]); const z=1+0.07*pu, sh=(t*7)%2<1?1:-1; ctx.save(); ctx.translate(540+sh*pu*14,1000); ctx.scale(z,z); ctx.translate(-540,-1000); escenaGancho(t,sc,false); ctx.restore(); }
+function S1(t,sc){ const pu=pulso(t,[0,at(1),at(2),at(3),at(4),at(5)],0.3); let wi=0; for(let i=0;i<6;i++) if(t>=at(i)) wi=i; const z=[1,1.09,1.02,1.14,1.05,1.18][wi]+0.07*pu, sh=(t*7)%2<1?1:-1; ctx.save(); ctx.translate(540+sh*pu*14,1000); ctx.scale(z,z); ctx.translate(-540,-1000); escenaGancho(t,sc,false); ctx.restore(); }
 // S2 "Y el mar ni se entera.": zoom a la cara dormida del mar; Raro con cara de "¿neta?"
 function S2(t,sc){ playa(t,900); caraMar(560,1060,1.5,t,'dormido'); lluvia(t,sc.start-0.3,8,0.2,1000);
   raro({x:820,y:1440,s:0.8,t,disfraz:'playero',sinLentes:true,expr:t>=at(9)?'sospecha':'asombro',brazos:'jarras',piernas:'quieto',sq:gelatina(t,at(9)),wob:wobble(t,at(9))});
@@ -319,5 +319,5 @@ window.TOMAS={1:{mov:'push',z:1.0},2:{mov:'push',z:1.15,foco:[560,1060]},3:{mov:
 window.TRANS={2:'zoom',3:'bufanda',5:'latigazo',7:'zoom',8:'bufanda',9:'latigazo',10:'zoom',11:'bufanda',13:'zoom',14:'latigazo',15:'bufanda',17:'zoom',18:'latigazo',19:'bufanda',20:'zoom',21:'latigazo',22:'bufanda',23:'zoom',25:'latigazo',26:'zoom'};
 window.KEYWORDS=[3,9,19,24,28,33,36,45,52,54,62,72,87,90,97,99,104,113,116,122,132,138,143,149,158,164];
 window.SHAKES=[24,28,72,104,119,132];
-window.FLASHES=[[24,'#FFFFFF'],[72,'#7FD8FF'],[104,'#FFFFFF'],[132,'#D7FF3D']];
+window.FLASHES=[[3,'#FFFFFF'],[24,'#FFFFFF'],[72,'#7FD8FF'],[104,'#FFFFFF'],[132,'#D7FF3D']];
 </script></body></html>

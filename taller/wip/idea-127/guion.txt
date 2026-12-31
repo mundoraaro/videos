@@ -1,2 +1,0 @@
-piedras-todos-001 (idea-127, Parte 64). Voz Mizael, 1 toma (synthesis 17365fc7). words_raw.json ya recortado (frases quitadas: "Suena muchísimo, ¿no?", "Ahí está el 97%...", "Nadie sale corriendo...", "Eso sí lo nota la playa.") → 68.5 s a tempo 1.2.
-Fuentes: NOAA oceanservice.noaa.gov/facts/oceanwater.html (1,335,000,000 km³; 97 %); NASA sealevel.nasa.gov/news/282 (2024: 0.59 cm/año, esperado 0.43). Cálculo propio: 8e9 × 0.5 L = 4e6 m³ = 1,600 albercas de 2,500 m³; 4e6 m³ / 1.335e18 m³ ≈ 1/334 mil millones = una gota (0.05 mL) en ~16,700 m³ ≈ 6.7 albercas.
